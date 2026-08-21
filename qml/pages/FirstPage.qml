@@ -266,6 +266,7 @@ Page {
     }
 
     function checknotifications(){
+        application.sessionData.fetch()
         var xhr2 = new XMLHttpRequest;
         xhr2.open("GET", combined2);
         xhr2.setRequestHeader("User-Api-Key", loggedin.value);
@@ -477,7 +478,7 @@ Page {
 
         PullDownMenu {
             id: pulley
-            busy: application.fetching
+            busy: application.fetching || application.sessionData.prio_notifications > 0
 
             MenuItem {
                 text: qsTr("About")
@@ -532,6 +533,10 @@ Page {
             MenuLabel {
                 visible: new_topic_allowed == "NO-POSTS-ALLOWED" && loggedin.value != "-1" && tid
                 text: qsTr("You cannot create threads this category")
+            }
+            MenuLabel {
+                text: qsTr("You have new notifications.")
+                visible: application.sessionData.notifications > 0
             }
         }
 
